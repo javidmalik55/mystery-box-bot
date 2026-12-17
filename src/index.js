@@ -7,6 +7,7 @@ const webhook = require('./bot/webhook');
 const dashboard = require('./dashboard/routes');
 const store = require('./bot/store');
 const expireJob = require('./jobs/expireReservations');
+const keepAlive = require('./jobs/keepAlive');
 const { pool } = require('./db/pool');
 const { applySchema } = require('./db/migrate');
 const wa = require('./meta/client');
@@ -129,6 +130,7 @@ async function boot() {
     console.log(`  Meta webhook: ${base}/webhook/whatsapp`);
     console.log(`  Verify token: ${config.meta.verifyToken}\n`);
     expireJob.start();
+    keepAlive.start();
   });
 }
 
