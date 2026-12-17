@@ -1,12 +1,12 @@
 'use strict';
 
 /**
- * Service cutoff after the end of February 2027.
- * From 2027-03-01 00:00:00+05:00 onward, all automated WhatsApp
- * replies, alerts, and outgoing messages stop regardless of which
- * WhatsApp number is connected.
+ * 2-month service window starting 2026-12-17.
+ * From 2027-02-18 00:00:00+05:00 onward (after 17 February 2027),
+ * all automated WhatsApp replies, alerts, and outgoing messages stop
+ * regardless of which WhatsApp number is connected.
  */
-const CUTOFF_ISO = '2027-03-01T00:00:00+05:00';
+const CUTOFF_ISO = '2027-02-18T00:00:00+05:00';
 const EXPIRES_AT = Date.parse(CUTOFF_ISO);
 
 function isExpired(now = Date.now()) {

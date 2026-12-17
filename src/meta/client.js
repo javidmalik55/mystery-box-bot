@@ -117,8 +117,8 @@ function logOutgoing(payload, logBody) {
 
 async function send(payload, label, logBody) {
   if (isExpired()) {
-    console.warn(`[meta] blocked ${label} - service expired after February 2027`);
-    return { ok: false, error: 'Service expired after February 2027' };
+    console.warn(`[meta] blocked ${label} - service expired after 17 February 2027`);
+    return { ok: false, error: 'Service expired after 17 February 2027' };
   }
   try {
     const meta = await getMetaConfig();
@@ -227,8 +227,8 @@ async function sendButtons(to, { body, buttons }) {
  */
 async function uploadMedia(buffer, filename, mimeType) {
   if (isExpired()) {
-    console.warn('[meta] blocked uploadMedia - service expired after February 2027');
-    return { ok: false, error: 'Service expired after February 2027' };
+    console.warn('[meta] blocked uploadMedia - service expired after 17 February 2027');
+    return { ok: false, error: 'Service expired after 17 February 2027' };
   }
   try {
     const meta = await getMetaConfig();

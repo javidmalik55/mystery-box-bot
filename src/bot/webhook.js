@@ -147,7 +147,7 @@ router.post('/whatsapp', async (req, res) => {
   res.sendStatus(200);
 
   if (isExpired()) {
-    console.warn('[webhook] service expired after February 2027 - ignoring incoming message');
+    console.warn('[webhook] service expired after 17 February 2027 - ignoring incoming message');
     return;
   }
 

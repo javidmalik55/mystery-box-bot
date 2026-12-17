@@ -212,7 +212,7 @@ router.post('/api/orders/:id/approve', async (req, res, next) => {
   try {
     if (isExpired()) {
       return res.status(403).json({
-        error: 'Automation stopped after February 2027. WhatsApp messages are disabled.',
+        error: 'Automation stopped after 17 February 2027. WhatsApp messages are disabled.',
       });
     }
     const result = await flow.deliverApproved(Number(req.params.id));
@@ -229,7 +229,7 @@ router.post('/api/orders/:id/reject', async (req, res, next) => {
   try {
     if (isExpired()) {
       return res.status(403).json({
-        error: 'Automation stopped after February 2027. WhatsApp messages are disabled.',
+        error: 'Automation stopped after 17 February 2027. WhatsApp messages are disabled.',
       });
     }
     const reason = req.body && req.body.reason ? String(req.body.reason).slice(0, 200) : null;
