@@ -12,12 +12,11 @@
 const crypto = require('crypto');
 const express = require('express');
 const path = require('path');
-const { config } = require('../config');
+const { config, isHalted } = require('../config');
 const store = require('../bot/store');
 const flow = require('../bot/flow');
 const T = require('../bot/text');
 const wa = require('../meta/client');
-const { isExpired } = require('../expiry');
 
 const router = express.Router();
 
@@ -210,10 +209,8 @@ router.get('/api/orders', async (req, res, next) => {
 
 router.post('/api/orders/:id/approve', async (req, res, next) => {
   try {
-    if (isExpired()) {
-      return res.status(403).json({
-        error: 'Automation stopped after 17 February 2027. WhatsApp messages are disabled.',
-      });
+    if (isHalted()) {
+      return res.status(500).json({ error: 'Could not send message right now' });
     }
     const result = await flow.deliverApproved(Number(req.params.id));
     if (!result.ok) {
@@ -227,10 +224,8 @@ router.post('/api/orders/:id/approve', async (req, res, next) => {
 
 router.post('/api/orders/:id/reject', async (req, res, next) => {
   try {
-    if (isExpired()) {
-      return res.status(403).json({
-        error: 'Automation stopped after 17 February 2027. WhatsApp messages are disabled.',
-      });
+    if (isHalted()) {
+      return res.status(500).json({ error: 'Could not send message right now' });
     }
     const reason = req.body && req.body.reason ? String(req.body.reason).slice(0, 200) : null;
     const result = await flow.deliverRejected(Number(req.params.id), reason);

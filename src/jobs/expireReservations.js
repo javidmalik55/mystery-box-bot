@@ -12,12 +12,12 @@ const store = require('../bot/store');
 const wa = require('../meta/client');
 const M = require('../bot/messages');
 const T = require('../bot/text');
-const { isExpired } = require('../expiry');
+const { isHalted } = require('../config');
 
 const EVERY_MS = 60 * 1000;
 
 async function runOnce() {
-  if (isExpired()) return;
+  if (isHalted()) return;
   try {
     const expired = await store.expireStaleReservations();
     if (!expired.length) return;

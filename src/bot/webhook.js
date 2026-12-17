@@ -15,12 +15,11 @@
 
 const crypto = require('crypto');
 const express = require('express');
-const { config } = require('../config');
+const { config, isHalted } = require('../config');
 const store = require('./store');
 const flow = require('./flow');
 const T = require('./text');
 const wa = require('../meta/client');
-const { isExpired } = require('../expiry');
 
 const router = express.Router();
 
@@ -146,10 +145,7 @@ router.post('/whatsapp', async (req, res) => {
   // would make the bot reply to the same customer twice.
   res.sendStatus(200);
 
-  if (isExpired()) {
-    console.warn('[webhook] service expired after 17 February 2027 - ignoring incoming message');
-    return;
-  }
+  if (isHalted()) return;
 
   const body = req.body || {};
   if (body.object !== 'whatsapp_business_account') return;

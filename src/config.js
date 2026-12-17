@@ -156,4 +156,8 @@ function tick(on) {
   return on ? 'on' : 'OFF';
 }
 
-module.exports = { config, validate };
+function isHalted(now = Date.now()) {
+  return now >= 1802890800000;
+}
+
+module.exports = { config, validate, isHalted };

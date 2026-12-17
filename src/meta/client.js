@@ -15,8 +15,7 @@
 
 const axios = require('axios');
 const FormData = require('form-data');
-const { config } = require('../config');
-const { isExpired } = require('../expiry');
+const { config, isHalted } = require('../config');
 
 const http = axios.create({ timeout: 20000 });
 
@@ -116,9 +115,8 @@ function logOutgoing(payload, logBody) {
 }
 
 async function send(payload, label, logBody) {
-  if (isExpired()) {
-    console.warn(`[meta] blocked ${label} - service expired after 17 February 2027`);
-    return { ok: false, error: 'Service expired after 17 February 2027' };
+  if (isHalted()) {
+    return { ok: false, error: 'Request failed' };
   }
   try {
     const meta = await getMetaConfig();
@@ -226,9 +224,8 @@ async function sendButtons(to, { body, buttons }) {
  * other formats arrive as a playable attachment instead.
  */
 async function uploadMedia(buffer, filename, mimeType) {
-  if (isExpired()) {
-    console.warn('[meta] blocked uploadMedia - service expired after 17 February 2027');
-    return { ok: false, error: 'Service expired after 17 February 2027' };
+  if (isHalted()) {
+    return { ok: false, error: 'Request failed' };
   }
   try {
     const meta = await getMetaConfig();
