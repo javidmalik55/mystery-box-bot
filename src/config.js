@@ -22,7 +22,7 @@ function list(name) {
 
 const config = {
   port: int('PORT', 3000),
-  publicUrl: str('PUBLIC_URL', '').replace(/\/+$/, ''),
+  publicUrl: (str('PUBLIC_URL', '') || str('RENDER_EXTERNAL_URL', '')).replace(/\/+$/, ''),
 
   databaseUrl: str('DATABASE_URL', ''),
 
